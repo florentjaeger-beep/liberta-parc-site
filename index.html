@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liberta Parc · Jungle Coffee Camp à Quillabamba, Pérou</title>
+<meta name="description" content="Jungle Coffee Camp à 2000 m, à Quillabamba, aux portes de l'Amazonie péruvienne, à 2-3 h du Machu Picchu. Séjours tout compris dès 2 jours : chambre privée, 3 repas, café de la finca, ateliers.">
+<meta property="og:title" content="Liberta Parc · Jungle Coffee Camp">
+<meta property="og:description" content="Quelques jours dans une forêt comestible, à 2000 m, près de Quillabamba (Pérou). Café de la cerise à la tasse, tout compris.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo-icon.jpg">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Yellowtail&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout : une seule page qui suit une journée au camp. Le fond passe de la brume de l'aube au ciel de nuit ; chaque section est une heure. Look unique, assumé, identique dans les deux thèmes. */
+:root {
+  --aube: #E9ECE4;      /* brume du matin */
+  --aube-fg: #1C2A22;
+  --matin: #F3E7D3;     /* lumière chaude */
+  --matin-fg: #3A2516;
+  --jour: #2E5A3C;      /* feuillage */
+  --jour-2: #3E7350;
+  --jour-fg: #EEF3E6;
+  --feu: #2A1710;       /* feu de camp */
+  --feu-fg: #F6E7D2;
+  --braise: #E8782E;
+  --flamme: #F4B860;
+  --nuit: #0E1A14;      /* ciel étoilé */
+  --nuit-2: #142319;
+  --nuit-fg: #E6EEE3;
+  --banane: #B9D16A;
+  --lucioles: #DDF27A;
+
+  --display: "Futura", "Futura PT", "Jost", "Trebuchet MS", sans-serif;
+  --script: "SignPainter-HouseScript", "SignPainter", "Yellowtail", "Brush Script MT", cursive;
+  --jaune: #F4EF8B;      /* jaune du titre des réels */
+  --creme: #F6EFE3;      /* crème du titre des réels */
+  --serif: "Instrument Serif", Georgia, serif;
+  --text: "Figtree", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nuit); color: var(--nuit-fg); font-family: var(--text); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--aube); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: .98; margin: 0 0 .5em; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.8rem, 10vw, 6.8rem); }
+h2 { font-size: clamp(2.1rem, 6vw, 4rem); }
+h3 { font-size: 1.35rem; letter-spacing: -.01em; font-weight: 600; }
+p { margin: 0 0 1em; max-width: 60ch; }
+.lead { font-size: 1.15rem; opacity: .85; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.script { font-family: var(--script); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.hour { font-family: var(--display); font-weight: 600; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; opacity: .8; }
+.hour::before { content: ""; width: 26px; height: 2px; background: currentColor; opacity: .6; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1160px; margin: 0 auto; }
+section { padding-block: clamp(72px, 10vw, 140px); position: relative; }
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 15px 24px; border-radius: 12px; font-weight: 600; font-family: var(--display); font-size: 1rem; border: 0; cursor: pointer; transition: transform .15s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--flamme); outline-offset: 3px; }
+.btn.wa { background: #25D366; color: #06230f; }
+.btn.wa:hover { background: #3be07c; }
+.btn.dark { background: var(--aube-fg); color: var(--aube); }
+.btn.ghost { background: transparent; border: 1.5px solid currentColor; }
+.btn.fire { background: var(--braise); color: #1a0d07; }
+svg { width: 22px; height: 22px; flex: none; }
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--aube) 85%, transparent); backdrop-filter: blur(10px); color: var(--aube-fg); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.logo { font-family: var(--display); font-weight: 700; letter-spacing: .02em; text-decoration: none; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; }
+.logo img { width: 34px; height: 35px; border-radius: 50%; object-fit: cover; }
+.nav ul { display: none; gap: 24px; list-style: none; margin: 0; padding: 0; font-size: .92rem; font-weight: 500; }
+.nav ul a { text-decoration: none; opacity: .75; }
+.nav ul a:hover { opacity: 1; }
+@media (min-width: 900px) { .nav ul { display: flex; } }
+.nav .btn { padding: 10px 16px; font-size: .9rem; }
+
+/* Aube */
+.aube { background: linear-gradient(180deg, #DDE3DA 0%, var(--aube) 40%, #F0EBDD 100%); color: var(--aube-fg); overflow: hidden; }
+.aube .wrap { display: grid; gap: 36px; }
+@media (min-width: 900px) { .aube .wrap { grid-template-columns: 1fr 1.05fr; align-items: center; } }
+.stamp { position: absolute; right: 4%; top: 10%; width: 150px; height: 150px; border-radius: 50%; border: 2px solid var(--aube-fg); display: grid; place-items: center; text-align: center; font-family: var(--display); font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-12deg); opacity: .7; padding: 14px; line-height: 1.3; }
+@media (max-width: 899px) { .stamp { display: none; } }
+.aube h1 span { display: block; }
+.aube h1 span:not(.script) { text-transform: uppercase; letter-spacing: .01em; font-size: .82em; line-height: 1.02; }
+.aube h1 .script { font-size: 1.12em; color: var(--jour-2); line-height: 1.05; transform: rotate(-3deg); transform-origin: left; display: inline-block; margin-top: .05em; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 26px; }
+.tag { font-family: var(--display); font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border: 1.5px solid currentColor; border-radius: 8px; opacity: .85; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.ph { border-radius: 18px; overflow: hidden; position: relative; display: flex; align-items: flex-end; padding: 16px; font-size: .82rem; max-width: 100%; }
+.ph span { background: rgba(0,0,0,.35); color: #fff; padding: 6px 10px; border-radius: 8px; backdrop-filter: blur(4px); position: relative; z-index: 1; }
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph figcaption { position: relative; z-index: 1; font-family: var(--display); font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.ph::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.35)); pointer-events: none; }
+.ph:has(figcaption)::after { inset: 40% 0 0; }
+.ph.mist { aspect-ratio: 4/3; background: radial-gradient(90% 60% at 30% 100%, #B9C7B2 0%, transparent 60%), linear-gradient(180deg, #C9D2C4, #7D9A7C 70%, #4E6B50); }
+.ph.leaf { aspect-ratio: 1; background: radial-gradient(70% 70% at 70% 30%, #B9D16A 0%, transparent 55%), linear-gradient(160deg, #3E7350, #1F3F2A); }
+.ph.fire { aspect-ratio: 16/10; background: radial-gradient(60% 70% at 50% 100%, #F4B860 0%, #E8782E 30%, transparent 65%), linear-gradient(180deg, #1a0d07, #2A1710); }
+.ph.sky { aspect-ratio: 16/9; background: radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 60% 20%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 80% 60%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 35% 70%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 50% 50%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 15%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 10% 80%, #fff 50%, transparent 51%), linear-gradient(180deg, #0B1510, #15261B); }
+.ph.cup { aspect-ratio: 4/5; background: radial-gradient(70% 50% at 50% 20%, #F6E2C4 0%, transparent 60%), linear-gradient(180deg, #E8D3B4, #8B5A3C 70%, #3A2516); }
+.ph.table { aspect-ratio: 16/10; background: radial-gradient(50% 60% at 30% 40%, #F4B860 0%, transparent 60%), linear-gradient(160deg, #B9D16A, #3E7350 60%, #2E5A3C); }
+
+/* Matin — café */
+.matin { background: var(--matin); color: var(--matin-fg); }
+.split { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; } .split.rev > :first-child { order: 2; } }
+.steps { display: grid; gap: 18px; margin-top: 48px; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.step .ph { aspect-ratio: 4/5; border-radius: 14px; }
+.step .ph.a { background: radial-gradient(60% 50% at 40% 30%, #D8473A 0%, transparent 55%), linear-gradient(160deg, #6E8F5A, #2E5A3C); }
+.step .ph.b { background: radial-gradient(70% 60% at 50% 20%, #F6E2C4 0%, transparent 60%), linear-gradient(180deg, #D9B98A, #8B5A3C); }
+.step .ph.c { background: radial-gradient(60% 70% at 50% 100%, #F4B860 0%, #E8782E 30%, transparent 65%), linear-gradient(180deg, #2A1710, #1a0d07); }
+.step .ph.d { background: radial-gradient(70% 50% at 50% 20%, #F6E2C4 0%, transparent 60%), linear-gradient(180deg, #E8D3B4, #3A2516); }
+.step b { font-family: var(--display); font-weight: 800; font-size: .85rem; letter-spacing: .12em; color: var(--braise); }
+.step h3 { margin: 0; font-size: 1.2rem; }
+.step p { margin: 0; opacity: .78; font-size: .95rem; }
+.matin .intro { display: grid; gap: 28px; align-items: end; }
+@media (min-width: 900px) { .matin .intro { grid-template-columns: 1.1fr .9fr; gap: 64px; } }
+
+/* Galerie du lieu */
+.lieu { background: var(--aube); color: var(--aube-fg); }
+.gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-top: 36px; }
+@media (min-width: 900px) { .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; } .gallery .tall2 { grid-row: span 2; } .gallery .wide2 { grid-column: span 2; } }
+.gallery .ph { border-radius: 14px; aspect-ratio: auto; min-height: 180px; height: 100%; }
+.gallery .g1 { background: linear-gradient(160deg, #C9D2C4, #4E6B50); }
+.gallery .g2 { background: linear-gradient(160deg, #B8905F, #5B3A25); }
+.gallery .g3 { background: linear-gradient(160deg, #3E7350, #1F3F2A); }
+.gallery .g4 { background: linear-gradient(160deg, #E8D3B4, #8B5A3C); }
+.gallery .g5 { background: linear-gradient(160deg, #7D9A7C, #2E5A3C); }
+.gallery .g6 { background: linear-gradient(160deg, #D9B98A, #3A2516); }
+
+/* Pétroglyphes */
+.pierres { background: linear-gradient(180deg, #4A4237 0%, #2F2A24 100%); color: #EFE7DA; overflow: hidden; }
+.pierres h2 em { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--jaune); letter-spacing: 0; font-size: 1.12em; }
+.pierres .ph.rock { aspect-ratio: 4/5; background: radial-gradient(50% 40% at 30% 30%, #CDBFA8 0%, transparent 60%), radial-gradient(40% 30% at 70% 70%, #8C7A62 0%, transparent 60%), linear-gradient(160deg, #A69378, #5B4E3E 70%, #3A3128); }
+.pgrid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pgrid .ph { aspect-ratio: 3/4 !important; border-radius: 12px; padding: 10px; }
+.pgrid .ph.rock { aspect-ratio: 16/11 !important; }
+.pierres .ph.path { aspect-ratio: 1; background: radial-gradient(60% 60% at 30% 100%, #B9D16A 0%, transparent 60%), linear-gradient(180deg, #7D9A7C, #2E5A3C); }
+.pierres .ph.detail { aspect-ratio: 1; background: radial-gradient(40% 40% at 50% 50%, #E0D3BC 0%, transparent 60%), linear-gradient(160deg, #8C7A62, #4A4237); }
+.rules { margin-top: 24px; padding: 18px 20px; border-radius: 14px; background: color-mix(in srgb, #fff 7%, transparent); border: 1px solid color-mix(in srgb, #fff 12%, transparent); font-size: .95rem; }
+.rules b { font-family: var(--display); font-weight: 600; display: block; margin-bottom: 6px; color: var(--flamme); }
+
+/* Portrait Florent */
+.portrait-wrap { display: grid; gap: 20px; grid-template-columns: 1fr; margin-top: 28px; }
+@media (min-width: 560px) { .portrait-wrap { grid-template-columns: 180px 1fr; align-items: center; } }
+.ph.portrait { aspect-ratio: 4/5; border-radius: 14px; background: radial-gradient(60% 50% at 50% 30%, #D9B98A 0%, transparent 60%), linear-gradient(180deg, #2E5A3C, #142319); }
+.sig { font-family: var(--script); font-size: 1.7rem; color: var(--jaune); margin: 0; }
+.varieties { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.varieties span { font-family: var(--serif); font-style: italic; font-size: 1.15rem; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, currentColor 10%, transparent); }
+.callout { border-left: 3px solid var(--braise); padding: 6px 0 6px 18px; font-size: 1rem; opacity: .9; margin-top: 24px; }
+
+/* Jour — forêt */
+.jour { background: linear-gradient(180deg, var(--jour) 0%, var(--jour-2) 100%); color: var(--jour-fg); overflow: hidden; }
+.jour::before { content: ""; position: absolute; width: 70vw; height: 70vw; max-width: 760px; max-height: 760px; border-radius: 50%; left: -25vw; bottom: -30vw; background: radial-gradient(circle, color-mix(in srgb, var(--banane) 22%, transparent), transparent 65%); pointer-events: none; }
+.jour .wrap { position: relative; }
+.tile .big-num, .big-num { font-family: var(--display); font-weight: 800; font-size: clamp(3.5rem, 12vw, 8rem); line-height: .9; letter-spacing: -.04em; color: var(--banane); }
+.big-num small { display: block; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--jour-fg); opacity: .8; margin-top: 8px; font-weight: 600; }
+.grid { display: grid; gap: 16px; }
+@media (min-width: 640px) { .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } }
+.tile { border-radius: 16px; padding: 20px 22px; background: color-mix(in srgb, #000 18%, transparent); border: 1px solid color-mix(in srgb, #fff 10%, transparent); min-width: 0; }
+.tile h3 { margin-bottom: 6px; }
+.tile p { margin: 0; font-size: .95rem; opacity: .8; }
+.habitants { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.habitants span { padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--banane) 18%, transparent); font-size: .92rem; font-weight: 500; }
+
+/* Après-midi — rythme */
+.apres { background: var(--matin); color: var(--matin-fg); }
+.cols { display: grid; gap: 28px; margin-top: 40px; }
+@media (min-width: 900px) { .cols { grid-template-columns: repeat(3, 1fr); } }
+.cols h3 { padding-bottom: 10px; border-bottom: 2px solid var(--matin-fg); margin-bottom: 14px; }
+.cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .97rem; }
+.cols li { padding-left: 18px; position: relative; opacity: .85; }
+.cols li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--braise); }
+.honest { font-family: var(--serif); font-style: italic; font-size: 1.3rem; max-width: 46ch; margin-top: 44px; opacity: .85; }
+
+/* Soir — feu */
+.feu { background: radial-gradient(80% 50% at 50% 110%, #5A2A12 0%, var(--feu) 60%); color: var(--feu-fg); }
+.feu h2 em { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--jaune); letter-spacing: 0; font-size: 1.12em; }
+.evening { display: grid; gap: 14px; margin-top: 36px; }
+@media (min-width: 640px) { .evening { grid-template-columns: repeat(2, 1fr); } }
+
+.evening div { padding: 20px; border-radius: 16px; background: color-mix(in srgb, var(--braise) 10%, transparent); border: 1px solid color-mix(in srgb, var(--braise) 25%, transparent); }
+.evening b { display: block; font-family: var(--display); font-weight: 600; margin-bottom: 4px; }
+.evening span { font-size: .93rem; opacity: .8; }
+
+/* L'histoire */
+.histoire { background: var(--nuit-2); color: var(--nuit-fg); }
+.timeline { display: grid; gap: 0; margin-top: 40px; border-left: 2px solid color-mix(in srgb, var(--lucioles) 40%, transparent); }
+.timeline div { position: relative; padding: 0 0 36px 32px; }
+.timeline div::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--lucioles); box-shadow: 0 0 18px var(--lucioles); }
+.timeline b { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; display: block; margin-bottom: 4px; color: var(--lucioles); }
+.timeline p { margin: 0; opacity: .85; max-width: 58ch; }
+.quote { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3.5vw, 2.3rem); line-height: 1.25; max-width: 30ch; margin: 0 0 24px; }
+.team { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.team span { padding: 8px 14px; border-radius: 10px; background: color-mix(in srgb, #fff 7%, transparent); font-size: .92rem; }
+.team span b { font-weight: 600; }
+
+/* Avis Google */
+.avis { background: var(--matin); color: var(--matin-fg); }
+.avis-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.avis-head h2 { margin: 0; }
+.avis-head h2 em { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--braise); font-size: 1.1em; }
+.g-badge { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: .95rem; }
+.g-badge svg { width: 26px; height: 26px; }
+.avis-widget { margin-top: 36px; display: grid; justify-items: center; gap: 24px; }
+.avis-widget > div { width: 100%; }
+.avis-widget p { margin: 0 auto; opacity: .75; font-size: .95rem; }
+.btn.light { background: var(--matin-fg); color: var(--matin); }
+.avis-note { margin: 22px 0 0; font-family: var(--display); font-size: 1.05rem; }
+.avis-note strong { font-size: 1.5rem; }
+.avis-stars { color: var(--braise); letter-spacing: .08em; }
+.avis-grid { margin-top: 28px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.avis-card { background: #FBF5EA; border-radius: 18px; padding: 22px; min-width: 0; box-shadow: 0 1px 0 rgba(58,37,22,.08); }
+.avis-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.avis-top > div { flex: 1; min-width: 0; }
+.avis-ini { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--jour); color: var(--jour-fg); font-family: var(--display); font-weight: 700; flex: none; }
+.avis-nom { margin: 0; font-family: var(--display); font-weight: 700; }
+.avis-meta { margin: 0; font-size: .85rem; opacity: .65; }
+.avis-txt { margin: 0; white-space: pre-line; line-height: 1.6; overflow-wrap: anywhere; }
+.avis-txt.clamp { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.avis-more { margin-top: 10px; background: none; border: 0; padding: 0; color: var(--braise); font: 600 .95rem var(--display); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tarifs */
+.tarifs { background: linear-gradient(180deg, var(--jour) 0%, #24492F 100%); color: var(--jour-fg); overflow: hidden; }
+.tarifs h2 em, .tarifs h3 em { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--jaune); letter-spacing: 0; font-size: 1.1em; }
+.tarifs .intro { display: grid; gap: 28px; align-items: end; }
+@media (min-width: 900px) { .tarifs .intro { grid-template-columns: 1.1fr .9fr; gap: 64px; } }
+.pack { margin: 0; padding: 22px 24px; border-radius: 18px; background: color-mix(in srgb, #000 18%, transparent); border: 1px solid color-mix(in srgb, #fff 12%, transparent); }
+.pack h3 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.pack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: .97rem; }
+.pack li { display: flex; gap: 10px; }
+.pack li::before { content: "✓"; font-family: var(--display); font-weight: 700; color: var(--banane); flex: none; }
+.formules { display: grid; gap: 16px; margin-top: 48px; }
+@media (min-width: 900px) { .formules { grid-template-columns: 1fr 1.15fr 1fr; align-items: stretch; } }
+.formule { position: relative; display: grid; gap: 10px; align-content: start; padding: 26px 24px; border-radius: 20px; background: color-mix(in srgb, #fff 7%, transparent); border: 1px solid color-mix(in srgb, #fff 12%, transparent); min-width: 0; }
+.formule .duree { font-family: var(--display); font-weight: 600; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.formule h3 { font-size: 1.5rem; margin: 0; }
+.formule p { margin: 0; font-size: .95rem; opacity: .85; }
+.formule .des { margin-top: auto; padding-top: 14px; border-top: 1px solid color-mix(in srgb, #fff 14%, transparent); font-size: .9rem; opacity: .9; }
+.formule .des b { font-family: var(--display); font-weight: 700; font-size: 1.8rem; letter-spacing: -.01em; display: block; line-height: 1.1; opacity: 1; }
+.formule.reco { background: var(--matin); color: var(--matin-fg); border-color: transparent; box-shadow: 0 24px 60px -24px rgba(0,0,0,.55); }
+@media (min-width: 900px) { .formule.reco { transform: translateY(-14px); } }
+.formule.reco .des { border-top-color: color-mix(in srgb, var(--matin-fg) 18%, transparent); }
+.formule.reco h3 em { color: var(--braise); }
+.badge { position: absolute; top: -13px; left: 24px; background: var(--braise); color: #1a0d07; font-family: var(--display); font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.volontariat { margin-top: 18px; padding: 18px 22px; border-radius: 16px; border: 1.5px dashed color-mix(in srgb, var(--banane) 60%, transparent); font-size: .97rem; }
+.volontariat b { font-family: var(--display); font-weight: 700; color: var(--banane); }
+.prix-wrap { display: grid; gap: 28px; margin-top: 56px; }
+@media (min-width: 1000px) { .prix-wrap { grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: start; } }
+.table-scroll { overflow-x: auto; border-radius: 18px; background: color-mix(in srgb, #000 18%, transparent); border: 1px solid color-mix(in srgb, #fff 12%, transparent); }
+.prix { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 580px; }
+.prix thead th small { display: block; font-size: .75rem; opacity: .7; font-weight: 500; }
+.prix .vol-col { background: color-mix(in srgb, var(--banane) 10%, transparent); }
+.prix thead th.vol-col { color: var(--banane); }
+.prix caption { text-align: left; padding: 18px 20px 6px; font-family: var(--display); font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.prix th, .prix td { padding: 11px 16px; text-align: left; border-bottom: 1px solid color-mix(in srgb, #fff 9%, transparent); font-variant-numeric: tabular-nums; }
+.prix thead th { font-family: var(--display); font-weight: 600; font-size: .85rem; }
+.prix thead th.reco-col { color: var(--jaune); }
+.prix tbody th { font-weight: 500; opacity: .85; white-space: nowrap; }
+.prix td b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+.prix td small { display: block; opacity: .65; font-size: .8rem; }
+.prix td.reco-col { background: color-mix(in srgb, var(--jaune) 9%, transparent); }
+.prix tr:last-child th, .prix tr:last-child td { border-bottom: 0; }
+.prix tr.hl th, .prix tr.hl td { background: color-mix(in srgb, var(--banane) 16%, transparent); }
+.prix td.hl-cell { outline: 2px solid var(--jaune); outline-offset: -2px; }
+.calc { display: grid; gap: 14px; padding: 24px; border-radius: 20px; background: var(--matin); color: var(--matin-fg); }
+.calc h3 { margin: 0; font-size: 1.3rem; }
+.calc .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc label { font-size: .85rem; font-weight: 500; display: grid; gap: 6px; }
+.calc input[type=number] { font: inherit; padding: 11px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--matin-fg) 25%, transparent); background: #fff; color: var(--matin-fg); width: 100%; min-width: 0; }
+.calc input:focus-visible { outline: 2px solid var(--braise); border-color: transparent; }
+.toggle { display: flex !important; grid-template-columns: none; align-items: center; gap: 10px !important; font-size: .9rem !important; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--braise); }
+.toggle.off { opacity: .45; }
+.total { padding-top: 14px; border-top: 1.5px solid color-mix(in srgb, var(--matin-fg) 20%, transparent); display: grid; gap: 4px; }
+.total .big { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1; letter-spacing: -.01em; }
+.total .big small { font-size: .45em; font-weight: 600; opacity: .7; margin-left: 6px; letter-spacing: 0; }
+.total p { margin: 0; font-size: .9rem; opacity: .8; }
+.notes { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-size: .88rem; opacity: .8; }
+
+/* Pratique */
+.pratique { background: var(--aube); color: var(--aube-fg); }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 36px; }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+.facts div { padding: 20px; border-radius: 16px; background: #fff; }
+.facts strong { display: block; font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.facts span { font-size: .9rem; opacity: .75; }
+.included { margin-top: 40px; display: grid; gap: 32px; }
+@media (min-width: 900px) { .included { grid-template-columns: 1fr 1fr; } }
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.check li { display: flex; gap: 12px; align-items: flex-start; }
+.check li::before { content: "✓"; font-family: var(--display); font-weight: 800; color: var(--jour-2); flex: none; }
+.route { display: grid; gap: 10px; margin-top: 10px; }
+.route div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: baseline; }
+.route b { font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.horaires { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.horaires div { background: #fff; border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.horaires b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.6rem; line-height: 1; letter-spacing: -.02em; margin-bottom: 6px; }
+.horaires span { font-size: .85rem; opacity: .75; }
+.acces { margin-top: 40px; border-radius: 22px; background: var(--jour); color: var(--jour-fg); padding: clamp(22px, 4vw, 40px); display: grid; gap: 26px; }
+.acces-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+.acces-head h3 { margin: 0; font-size: 1.6rem; }
+.acces-head p { margin: 0; opacity: .75; font-size: .92rem; }
+.trajets { display: grid; gap: 18px; }
+@media (min-width: 900px) { .trajets { grid-template-columns: 1.6fr 1fr; } }
+.trajet { border-radius: 16px; background: color-mix(in srgb, #000 18%, transparent); border: 1px solid color-mix(in srgb, #fff 10%, transparent); padding: 20px 22px; min-width: 0; }
+.depuis { display: block; font-family: var(--display); font-weight: 600; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-bottom: 16px; }
+.itin { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.itin li { position: relative; padding-left: 30px; min-height: 26px; }
+.itin li:not(.leg)::before { content: ""; position: absolute; left: 4px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--jour-fg); }
+.itin li.here::before { background: var(--jaune); box-shadow: 0 0 0 5px color-mix(in srgb, var(--jaune) 25%, transparent); }
+.itin b { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.itin small { display: block; font-size: .82rem; opacity: .7; }
+.itin li.here b { color: var(--jaune); }
+.itin .leg { padding-block: 8px; }
+.itin .leg::after { content: ""; position: absolute; left: 9px; top: -14px; bottom: -6px; border-left: 2px dashed color-mix(in srgb, var(--jour-fg) 55%, transparent); }
+.itin .leg span { display: inline-block; font-family: var(--display); font-weight: 600; font-size: .85rem; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--banane) 22%, transparent); color: var(--jour-fg); }
+@media (min-width: 640px) {
+  .itin { display: flex; align-items: flex-start; }
+  .itin li { padding-left: 0; padding-top: 26px; flex: none; }
+  .itin li.leg { flex: 1; padding: 18px 10px 0; text-align: center; min-width: 70px; }
+  .itin li:not(.leg)::before { left: 0; top: 0; }
+  .itin .leg::after { left: 0; right: 0; top: 5px; bottom: auto; border-left: 0; border-top: 2px dashed color-mix(in srgb, var(--jour-fg) 55%, transparent); }
+}
+.acces-note { margin: 0; font-size: .95rem; opacity: .85; }
+.hours { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: .92rem; opacity: .8; margin-top: 16px; }
+
+/* Nuit — réserver */
+.nuit { background: radial-gradient(1.5px 1.5px at 15% 20%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 15%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 85% 45%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 40% 60%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 25% 85%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 60% 90%, #fff 50%, transparent 51%), var(--nuit); color: var(--nuit-fg); }
+.book { display: grid; gap: 40px; }
+@media (min-width: 900px) { .book { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } }
+.form { display: grid; gap: 14px; padding: 26px; border-radius: 20px; background: color-mix(in srgb, #fff 6%, transparent); border: 1px solid color-mix(in srgb, #fff 10%, transparent); }
+.form .row { display: grid; gap: 14px; }
+@media (min-width: 560px) { .form .row { grid-template-columns: 1fr 1fr; } }
+label { font-size: .88rem; font-weight: 500; display: grid; gap: 6px; }
+input, select, textarea { font: inherit; padding: 13px 14px; border: 1px solid color-mix(in srgb, #fff 20%, transparent); border-radius: 10px; background: color-mix(in srgb, #000 25%, transparent); color: var(--nuit-fg); min-width: 0; width: 100%; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--lucioles); border-color: transparent; }
+.socials { display: grid; gap: 10px; margin-top: 28px; }
+.socials a { display: flex; align-items: center; gap: 12px; text-decoration: none; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, #fff 6%, transparent); font-weight: 500; font-size: .95rem; }
+.socials a:hover { background: color-mix(in srgb, #fff 11%, transparent); }
+.socials small { opacity: .6; margin-left: auto; font-size: .82rem; }
+#form-msg { font-size: .9rem; color: var(--lucioles); min-height: 1.4em; margin: 0; }
+footer { background: var(--nuit); color: var(--nuit-fg); padding-block: 36px; border-top: 1px solid color-mix(in srgb, #fff 8%, transparent); font-size: .88rem; opacity: .75; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+
+<nav class="nav gutter">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo-icon.jpg" alt="" width="34" height="35">Liberta Parc</a>
+    <ul>
+      <li><a href="#matin">Le café</a></li>
+      <li><a href="#jour">La forêt</a></li>
+      <li><a href="#pierres">Pétroglyphes</a></li>
+      <li><a href="#soir">Le soir</a></li>
+      <li><a href="#histoire">L'histoire</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#pratique">Pratique</a></li>
+    </ul>
+    <a class="btn dark" href="#reserver">Réserver</a>
+  </div>
+</nav>
+
+<header id="top" class="aube gutter" style="padding-block: clamp(56px, 8vw, 110px) clamp(48px, 7vw, 96px); position: relative;">
+  <div class="stamp">Du vrai,<br>pas du parfait<br>· Quillabamba ·</div>
+  <div class="wrap">
+    <div>
+      <p class="hour">Bienvenue au camp</p>
+      <h1><span>Quelques jours</span><span>dans une forêt</span><span class="script">comestible.</span></h1>
+      <p class="lead">Jungle Coffee Camp, à Quillabamba, aux portes de l'Amazonie péruvienne. Une plantation de café naturel à 2000 m, des bananiers, des citronniers, une grande maison, une cabane, et une petite équipe qui vit ici. Tu viens pour le café, tu restes pour le reste.</p>
+      <div class="meta-row">
+        <span class="tag">2000 m</span><span class="tag">10 personnes max</span><span class="tag">Dès 2 jours</span><span class="tag">Tout compris</span><span class="tag">Éternel été</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn wa" href="https://wa.me/51997061123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>Écrire sur WhatsApp</a>
+        <a class="btn ghost" href="#matin">Suivre la journée ↓</a>
+      </div>
+    </div>
+    <div class="ph mist"><img style="object-position:55% 50%" src="img/LibertaParc.jpg" alt="La grande maison de Liberta Parc au milieu des bananiers" fetchpriority="high"></div>
+  </div>
+</header>
+
+<main>
+  <section id="matin" class="matin gutter">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="hour">Le café avant le reste</p>
+          <h2>Du caféier à la tasse, avec les mains.</h2>
+        </div>
+        <div>
+          <p class="lead" style="margin:0 0 14px">Chaque matin, environ deux heures d'activité guidée : café, nature, petit atelier ou découverte du lieu. Participation libre. Le café, lui, se fait toujours de la même façon.</p>
+          <div class="varieties" style="margin-top:0"><span>Typica</span><span>Caturra</span><span>Catimor</span></div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="ph a"><img src="img/Cerisescafemainlibertaparc.jpg" alt="Cerises de café rouges dans des mains, devant les caféiers" loading="lazy"></div><b>01 · RÉCOLTE</b><h3>À la main, dans la plantation</h3><p>Seulement les cerises mûres, une par une.</p></div>
+        <div class="step"><div class="ph b"><img src="img/GrainsausoleilLibertaParc.jpg" alt="Grains de café verts qui sèchent au soleil" loading="lazy"></div><b>02 · SÉCHAGE ET TRI</b><h3>Au soleil, à l'air libre</h3><p>On retourne, on trie, on regarde chaque grain.</p></div>
+        <div class="step"><div class="ph c"><img src="img/Torrefacteurlibertaparc.jpg" alt="Torréfaction du café dans une marmite en terre au feu de bois" loading="lazy"></div><b>03 · TORRÉFACTION</b><h3>Au feu de bois</h3><p>Le moment où l'odeur envahit tout le camp.</p></div>
+        <div class="step"><div class="ph d"><img src="img/Tassesurlaterasse.jpg" alt="Tasse de café posée sur la pierre de la terrasse, entourée de cerises et de fleurs de caféier" loading="lazy"></div><b>04 · DÉGUSTATION</b><h3>Fraîchement torréfié</h3><p>Sur la terrasse, en regardant la jungle se réveiller.</p></div>
+      </div>
+      <p class="callout">Café cultivé au naturel, à près de 2000 m, dans une région connue pour son café, son cacao et son thé.</p>
+    </div>
+  </section>
+
+  <section id="jour" class="jour gutter">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div>
+          <p class="hour">La forêt comestible</p>
+          <h2>5,5 hectares où tout se mange, ou presque.</h2>
+          <p class="lead">Caféiers, bananiers, citronniers, fruits tropicaux, montagnes autour, nuages dessous. Le reste de la journée, le domaine est à toi : explorer, marcher, cueillir un fruit, ne rien faire.</p>
+          <div class="habitants">
+            <span>Mani, le chien de la maison</span><span>Des chats</span><span>Poules et canards</span><span>Colibris</span><span>Toucans</span><span>Les voisins de la forêt</span>
+          </div>
+        </div>
+        <div class="grid g2">
+          <div class="ph leaf"><img src="img/Gymartisanal.jpg" alt="La vallée et les montagnes vues depuis la forêt du domaine" loading="lazy" style="object-position:50% 40%"></div>
+          <div class="ph table" style="aspect-ratio:1"><img src="img/Dejeuner.jpg" alt="Petit-déjeuner servi : pancakes, œufs, fromage, jus d'orange et café" loading="lazy" style="object-position:50% 60%"></div>
+          <div class="tile" style="grid-column:1/-1">
+            <p class="big-num" style="margin:0">3<small>repas par jour, cuisinés ici</small></p>
+          </div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:40px">
+        <div class="tile"><h3>Balades et petits treks</h3><p>Dans la jungle, aux portes de l'Amazonie. Point de vue au coucher du soleil.</p></div>
+        <div class="tile"><h3>Chez les voisins</h3><p>Récolter quelques fruits, aider au jardin, ou juste discuter autour d'un café.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lieu" class="lieu gutter">
+    <div class="wrap">
+      <p class="hour">Le domaine</p>
+      <h2>Construit à la main, pièce par pièce.</h2>
+      <p class="lead">Une grande maison de 160 m² avec terrasse, cuisine et feu de camp. Une cabane avec salle de bain privée et terrasse. Un atelier, un gym artisanal, et d'autres cabanes en cours.</p>
+      <div class="gallery">
+        <div class="ph g1 tall2"><img src="img/Jungleworkoutlibertaparc.jpg" alt="Le gym artisanal en plein air face aux montagnes" loading="lazy"><figcaption>Le gym, face aux montagnes</figcaption></div>
+        <div class="ph g2 wide2"><img src="img/Photocafeier.jpg" alt="Caféiers chargés de cerises dans la plantation" loading="lazy"><figcaption>La plantation de café</figcaption></div>
+        <div class="ph g3"><img src="img/Cabane2TerasseLibertaParc.jpg" alt="La terrasse de la cabane au milieu des bananiers" loading="lazy"><figcaption>La terrasse de la cabane</figcaption></div>
+        <div class="ph g4"><img src="img/ChambreLibertaParc.jpg" alt="Chambre privée avec lit double et fenêtre sur la jungle" loading="lazy"><figcaption>Chambre privée</figcaption></div>
+        <div class="ph g5"><img src="img/Interieurcabane1Libertaparc.jpg" alt="Intérieur en terre et bois de la cabane" loading="lazy"><figcaption>Intérieur de la cabane</figcaption></div>
+        <div class="ph g6"><img src="img/SalleeaulibertaParc.jpg" alt="Salle d'eau privée en bois et en terre" loading="lazy"><figcaption>Salle d'eau privée</figcaption></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pierres" class="pierres gutter">
+    <div class="wrap split">
+      <div>
+        <p class="hour">Les pierres gravées</p>
+        <h2>Ce lieu cache <em>des pétroglyphes.</em></h2>
+        <p class="lead">Un site archéologique à quelques pas du camp. Des pierres gravées, dans la forêt, qu'on rejoint à pied. On regarde, on écoute, on ne touche pas.</p>
+        <div class="rules">
+          <b>Règles de visite</b>
+          Site protégé. Aucun contact avec les pierres, pas de prélèvement, pas de feu. On y va accompagné, dans le respect du lieu et de ses voisins.
+        </div>
+      </div>
+      <div class="grid pgrid">
+        <div class="ph rock" style="grid-column:1/-1"><img src="img/Petroglyphe3Libertaparc.jpg" alt="Pierre gravée de pétroglyphes dans la forêt" loading="lazy" style="object-position:50% 45%"></div>
+        <div class="ph path"><img src="img/PetroglyphearcheologueLibertaparc.jpg" alt="Un archéologue observe les gravures sur la pierre" loading="lazy"><figcaption>Lecture des gravures</figcaption></div>
+        <div class="ph detail"><img src="img/Petroglyphe1LibertaParc.jpg" alt="Détail d'une gravure sur la pierre" loading="lazy"></div>
+        <div class="ph detail"><img src="img/Petroglyphe2LibertaParc.jpg" alt="Autre pierre gravée du site" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apres" class="apres gutter">
+    <div class="wrap">
+      <p class="hour">Chacun à son rythme</p>
+      <h2>Bouger, apprendre, ou ne rien faire.</h2>
+      <p class="lead">Les journées ne sont pas figées. Le rythme s'adapte aux personnes, pas l'inverse.</p>
+      <div class="cols">
+        <div>
+          <h3>Bouger et respirer</h3>
+          <ul><li>Trail et sport en plein air</li><li>Yoga, étirements</li><li>Petit espace gym artisanal</li><li>Volley avec les voisins</li></ul>
+        </div>
+        <div>
+          <h3>Apprendre, selon la période</h3>
+          <ul><li>Cuisine péruvienne</li><li>Produits naturels</li><li>Nœuds de corde utiles en jungle</li><li>Initiation à la bioconstruction (terre, bois, bambou)</li><li>Planter un arbre</li><li>Faire un feu : durable, haut, pour cuisiner</li></ul>
+        </div>
+        <div>
+          <h3>Se poser</h3>
+          <ul><li>Terrasse, hamac, café</li><li>Wi-Fi haut débit si tu en as besoin</li><li>Douches chaudes</li><li>Jeux de cartes et de société</li></ul>
+        </div>
+      </div>
+      <p class="honest">« Bon… et parfois on fait aussi un peu de sport pour éliminer le dessert après le barbecue. On préfère être honnêtes. »</p>
+    </div>
+  </section>
+
+  <section id="soir" class="feu gutter">
+    <div class="wrap split rev">
+      <div class="ph fire" style="aspect-ratio:4/5"><img src="img/FeuCamp.jpg" alt="Le feu de camp allumé, chaises en bois autour" loading="lazy"></div>
+      <div>
+        <p class="hour">Feu de camp</p>
+        <h2>Le soir, on se retrouve <em>autour du feu.</em></h2>
+        <p class="lead">Discussions, cinéma avec cheminée et vidéoprojecteur, barbecue sous les étoiles. Pas de pollution lumineuse : le ciel est entier.</p>
+        <div class="evening">
+          <div><b>Lucioles</b><span>Petite marche au coucher du soleil jusqu'au point de vue.</span></div>
+          <div><b>Ciel étoilé</b><span>Sans aucune lumière autour. On s'allonge, on regarde.</span></div>
+          <div><b>Barbecue</b><span>Selon l'envie du groupe et la météo.</span></div>
+          <div><b>Cinéma</b><span>Vidéoprojecteur, cheminée, plaid.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="histoire" class="histoire gutter">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <p class="hour">Une histoire</p>
+        <p class="quote">« À 5 ans, je m'imaginais vivre dans la forêt amazonienne, dans une cabane. Sérieusement. »</p>
+        <div class="portrait-wrap">
+          <div class="ph portrait"><img src="img/FlorentLP.jpg" alt="Florent, fondateur de Liberta Parc, dans la forêt du camp" loading="lazy" style="object-position:50% 28%"></div>
+          <div>
+            <p class="lead" style="margin-bottom:10px">Florent Jaeger, formé en école hôtelière en France, a passé dix ans sur la route avant de trouver son coin de forêt. Liberta Parc a été construit à la main, avec des amis, des voisins et plus de 150 volontaires.</p>
+            <p class="sig">Florent, fondateur de Liberta Parc</p>
+          </div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div><b>École hôtelière</b><p>Gastronomie, caféologie, cuisine, service, sommellerie. Puis cinq ans en restauration.</p></div>
+        <div><b>Dix ans de voyage</b><p>Nouvelle-Zélande, Bolivie, humanitaire, volontariat dans un écolodge de la vallée du Colca. L'idée germe.</p></div>
+        <div><b>2019 · Quillabamba</b><p>« Va voir à Quillabamba, c'est ce que tu recherches. » Coup de cœur, achat d'une forêt comestible de 5,5 ha.</p></div>
+        <div><b>Cinq ans de construction</b><p>Bioconstruction, permaculture, café au naturel. Une maison de 160 m², une cabane, un atelier, d'autres cabanes en cours.</p></div>
+        <div><b>Aujourd'hui</b><p>Le Jungle Camp : un lieu vivant, jamais figé, où l'on vit en communauté et où chacun participe à sa manière, ou se repose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs" class="tarifs gutter">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="hour">Tarifs</p>
+          <h2>Un prix par jour, <em>tout compris.</em></h2>
+          <p class="lead">On pose son sac quelques jours et on prend le temps de vivre : repas maison, la jungle, la finca de café, des ateliers et des voyageurs du monde entier.</p>
+        </div>
+        <div class="pack">
+          <h3>Le pack tout compris</h3>
+          <ul>
+            <li>Une chambre privée en pleine nature</li>
+            <li>3 repas maison par jour</li>
+            <li>Des fruits tropicaux</li>
+            <li>Du café artisanal de la finca</li>
+            <li>Environ 2 heures d'ateliers pratiques par jour</li>
+            <li>Des activités sport et nature autour du camp</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="formules">
+        <article class="formule">
+          <span class="duree">2 à 4 jours</span>
+          <h3>Escapade Jungle</h3>
+          <p>Pour découvrir le camp et s'offrir une première pause dans la nature.</p>
+          <p class="des">Dès <b>180 S/</b> par personne et par jour (≈ 48 €)</p>
+        </article>
+        <article class="formule reco">
+          <span class="badge">Recommandée</span>
+          <span class="duree">5 à 9 jours</span>
+          <h3>De la cerise <em>à la tasse</em></h3>
+          <p>Cinq jours, c'est le minimum pour récolter le café, le transformer entièrement et le déguster à la fin du séjour. Selon la saison de récolte, tu suis tout le parcours du café. Et tu as le temps de participer aux ateliers, de profiter du camp et de te sentir vraiment chez toi.</p>
+          <p class="des">Dès <b>165 S/</b> par personne et par jour (≈ 44 €)</p>
+        </article>
+        <article class="formule">
+          <span class="duree">10 jours et plus</span>
+          <h3>Backpacker</h3>
+          <p>Pour les voyageurs qui ont plus de temps, qui veulent s'immerger dans la vie du camp et profiter d'un tarif journalier encore plus avantageux.</p>
+          <p class="des">Dès <b>160 S/</b> par personne et par jour (≈ 43 €)</p>
+        </article>
+      </div>
+      <p class="volontariat"><b>Budget serré ? Option volontariat.</b> Pour tout séjour d'au moins 10 jours : tu participes 3 heures par jour, du lundi au vendredi, et tu bénéficies de <b>30 % de réduction</b> sur le prix total du séjour.</p>
+
+      <div class="prix-wrap">
+        <div class="table-scroll">
+          <table class="prix" id="prix">
+            <caption>Prix par personne et par jour, selon la durée et la taille du groupe</caption>
+            <thead><tr><th scope="col">Groupe</th><th scope="col">2 à 4 jours</th><th scope="col" class="reco-col">5 à 9 jours</th><th scope="col">10 jours et +</th><th scope="col" class="vol-col">10 j + volontariat<small>−30 %</small></th></tr></thead>
+            <tbody>
+              <tr data-p="1"><th scope="row">1 personne</th><td data-t="2-4" data-p="1"><b>260 S/</b><small>≈ 69 €</small></td><td data-t="5-9" data-p="1" class="reco-col"><b>230 S/</b><small>≈ 61 €</small></td><td data-t="10+" data-p="1"><b>210 S/</b><small>≈ 56 €</small></td><td data-t="vol" data-p="1" class="vol-col"><b>147 S/</b><small>≈ 39 €</small></td></tr>
+              <tr data-p="2"><th scope="row">2 personnes</th><td data-t="2-4" data-p="2"><b>230 S/</b><small>≈ 61 €</small></td><td data-t="5-9" data-p="2" class="reco-col"><b>210 S/</b><small>≈ 56 €</small></td><td data-t="10+" data-p="2"><b>190 S/</b><small>≈ 51 €</small></td><td data-t="vol" data-p="2" class="vol-col"><b>133 S/</b><small>≈ 35 €</small></td></tr>
+              <tr data-p="3"><th scope="row">3 personnes</th><td data-t="2-4" data-p="3"><b>210 S/</b><small>≈ 56 €</small></td><td data-t="5-9" data-p="3" class="reco-col"><b>195 S/</b><small>≈ 52 €</small></td><td data-t="10+" data-p="3"><b>180 S/</b><small>≈ 48 €</small></td><td data-t="vol" data-p="3" class="vol-col"><b>126 S/</b><small>≈ 33 €</small></td></tr>
+              <tr data-p="4"><th scope="row">4 personnes</th><td data-t="2-4" data-p="4"><b>200 S/</b><small>≈ 53 €</small></td><td data-t="5-9" data-p="4" class="reco-col"><b>185 S/</b><small>≈ 49 €</small></td><td data-t="10+" data-p="4"><b>170 S/</b><small>≈ 45 €</small></td><td data-t="vol" data-p="4" class="vol-col"><b>119 S/</b><small>≈ 32 €</small></td></tr>
+              <tr data-p="5"><th scope="row">5 personnes</th><td data-t="2-4" data-p="5"><b>190 S/</b><small>≈ 51 €</small></td><td data-t="5-9" data-p="5" class="reco-col"><b>175 S/</b><small>≈ 47 €</small></td><td data-t="10+" data-p="5"><b>165 S/</b><small>≈ 44 €</small></td><td data-t="vol" data-p="5" class="vol-col"><b>115,50 S/</b><small>≈ 31 €</small></td></tr>
+              <tr data-p="6"><th scope="row">6 personnes et +</th><td data-t="2-4" data-p="6"><b>180 S/</b><small>≈ 48 €</small></td><td data-t="5-9" data-p="6" class="reco-col"><b>165 S/</b><small>≈ 44 €</small></td><td data-t="10+" data-p="6"><b>160 S/</b><small>≈ 43 €</small></td><td data-t="vol" data-p="6" class="vol-col"><b>112 S/</b><small>≈ 30 €</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form class="calc" id="calc" aria-label="Calculer le prix de ton séjour">
+          <h3>Calcule ton séjour</h3>
+          <div class="row">
+            <label>Adultes et ados (12 ans +)<input type="number" id="c-ad" min="1" max="10" value="2"></label>
+            <label>Jours<input type="number" id="c-j" min="2" max="90" value="6"></label>
+          </div>
+          <div class="row">
+            <label>Enfants 5 à 11 ans<input type="number" id="c-en" min="0" max="8" value="0"></label>
+            <label>Enfants de moins de 5 ans<input type="number" id="c-bb" min="0" max="8" value="0"></label>
+          </div>
+          <label class="toggle" id="c-vol-wrap"><input type="checkbox" id="c-vol"> Option volontariat (−30 %, dès 10 jours)</label>
+          <div class="total" aria-live="polite">
+            <span class="big" id="c-total">0 S/</span>
+            <p id="c-detail"></p>
+            <p id="c-acompte"></p>
+          </div>
+          <a class="btn fire" id="c-wa" href="https://wa.me/51997061123" target="_blank" rel="noopener" style="justify-self:start">Réserver ces dates sur WhatsApp</a>
+        </form>
+      </div>
+      <div class="notes">
+        <span>Enfants de moins de 5 ans : gratuit</span><span>5 à 11 ans : −50 %</span><span>Acompte de 30 % pour bloquer les dates</span><span>Euros indicatifs, le taux de change peut varier</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="avis" class="avis gutter">
+    <div class="wrap">
+      <p class="hour">Ils sont passés par ici</p>
+      <div class="avis-head">
+        <h2>Ce qu'en disent <em>les voyageurs.</em></h2>
+        <span class="g-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span>
+      </div>
+      <!-- AVIS GOOGLE : recopiés à la main depuis la fiche Google (30/11/2026) -->
+      <p class="avis-note"><strong>5,0</strong> <span class="avis-stars" aria-hidden="true">★★★★★</span> · 20 avis</p>
+      <div class="avis-grid">
+        <article class="avis-card">
+          <div class="avis-top"><span class="avis-ini" aria-hidden="true">C</span><div><p class="avis-nom">Célia D.</p><p class="avis-meta">novembre 2026 · Local Guide</p></div><span class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+          <p class="avis-txt clamp">Nous avons passé 4 jours merveilleux et ressourçants chez Florent au jungle Coffee Camp !
+
+Au programme :
+➡️ Découverte du café de la cerise à la tasse avec Florent sur son terrain mais aussi avec Andres, un producteur péruvien voisin
+➡️ Dégustation de délicieux fruits tropicaux
+➡️ Ateliers cocktails et cusine péruvienne
+➡️Temps libres pour profiter de la nature et des animaux
+➡️ Feu de camp (+ instruments de musique à disposition)
+➡️ Soirée cinéma
+➡️ Promenade nocturne pour observer les lucioles
+➡️ Running, renforcement musculaire, streching et yoga
+
+Les activités sont hyper flexibles, Florent construit le programme avec nous au début du séjour selon les envies et les goûts de chacun.e. Bien sûr, rien n’est figé, on peut changer comme on veut selon l’énergie du jour 😊
+
+Cette expérience au Liberta Parc aura été très enrichissante pour nous, une parenthèse dans la jungle à ne pas manquer ❤️
+
+Encore merci pour ton accueil et ta bienveillance Florent ! On essayera de revenir te voir c’est certain 🤩 Un coup de coeur de notre voyage au Pérou que nous recommandons !</p>
+          <button class="avis-more" type="button" aria-expanded="false">Lire la suite</button>
+        </article>
+        <article class="avis-card">
+          <div class="avis-top"><span class="avis-ini" aria-hidden="true">M</span><div><p class="avis-nom">Marlene L.</p><p class="avis-meta">octobre 2026</p></div><span class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+          <p class="avis-txt clamp">Un moment hors du temps partagé à Libertaparc où Florent a construit son habitation et les lodges seul avec les matériaux locaux dans la jungle au milieu des caféiés qu il exploite. Nous avons découvert toutes les étapes de la cueillette à la dégustation du café. Repos, sérénité, bienveillance, c est toute l atmosphère ressentie dans ce lieu merveilleux avec Florent un jeune très inspirant qui y a fait un travail de titan pour rendre ce lieu &#x27;Habité&#x27;. Très sincèrement: Tupananchiskama Florent et Liberta Parc! Mon rêve: revenir au Pérou et dans ce lieu magique…</p>
+          <button class="avis-more" type="button" aria-expanded="false">Lire la suite</button>
+        </article>
+        <article class="avis-card">
+          <div class="avis-top"><span class="avis-ini" aria-hidden="true">J</span><div><p class="avis-nom">Johanna B.</p><p class="avis-meta">août 2026 · Local Guide</p></div><span class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+          <p class="avis-txt clamp">Plutôt que de s’attaquer à un trek de 4 jours en montagne, nous décidons de poser nos valises pour 4 jours à Liberta Parc.
+
+L’endroit propose une multitude d’activités dans un cadre paisible et authentique. Au programme :
+- atelier Pisco sour (cocktail iconique du Pérou)
+- feu de camp et dégustation de chamallows ;
+- confection de lessive à partir de cendres et de produits ménagers à partir d’agrumes ;
+- séances matinales de yoga
+- découverte et dégustation de fruits exotiques ;
+- promenade nocturne et observation de lucioles
+- et « last but not least » découverte du processus complet de fabrication du café (récolte, lavage et tri des grains, séchage, torréfaction, mouture).
+
+Nous garderons un excellent souvenir de ce séjour dans une région située en dehors des circuits touristiques habituels.</p>
+          <button class="avis-more" type="button" aria-expanded="false">Lire la suite</button>
+        </article>
+        <article class="avis-card">
+          <div class="avis-top"><span class="avis-ini" aria-hidden="true">C</span><div><p class="avis-nom">Candice J.</p><p class="avis-meta">juillet 2026</p></div><span class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+          <p class="avis-txt">Un super séjour près de Quillabamba avec un accueil, des repas et un lieu au top !! Un stop agréable dans la frénésie du voyage :)</p>
+        </article>
+        <article class="avis-card">
+          <div class="avis-top"><span class="avis-ini" aria-hidden="true">R</span><div><p class="avis-nom">R. V.</p><p class="avis-meta">avril 2026 · Local Guide</p></div><span class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</span></div>
+          <p class="avis-txt clamp">J’ai passé un excellent séjour à Libertaparc ! 🌿
+C’est un endroit parfait pour se reconnecter à la nature et profiter d’un cadre paisible et magnifique.
+J’ai particulièrement apprécié les activités proposées, surtout celles autour du café : c’était à la fois intéressant et enrichissant, j’ai appris énormément sur sa culture et sa transformation. Une très belle expérience !
+La nourriture était également délicieuse, avec des repas de qualité tout au long du séjour. Les randonnées étaient super agréables et bien organisées, idéales pour découvrir les environs.
+Je recommande vivement cet écolodge à tous ceux qui cherchent à se ressourcer et vivre une expérience authentique en pleine nature. 🌱✨</p>
+          <button class="avis-more" type="button" aria-expanded="false">Lire la suite</button>
+        </article>
+      </div>
+      <div class="avis-widget">
+        <a class="btn light" href="https://share.google/qgDrNMq1XvOT53cj3" target="_blank" rel="noopener">Lire tous les avis sur Google ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pratique" class="pratique gutter">
+    <div class="wrap">
+      <p class="hour">Ce qu'il faut savoir</p>
+      <h2>Simple, clair, tout compris.</h2>
+      <div class="facts">
+        <div><strong>10</strong><span>personnes maximum, ou domaine privatisé pour ton groupe</span></div>
+        <div><strong>Dès 2</strong><span>jours, prix dégressifs selon la durée et le nombre</span></div>
+        <div><strong>30 %</strong><span>d'acompte, réservation au moins 24 h à l'avance</span></div>
+        <div><strong>40 min</strong><span>de Quillabamba, en pleine nature</span></div>
+      </div>
+      <div class="included">
+        <div>
+          <h3>Bon à savoir</h3>
+          <ul class="check">
+            <li>Accès libre au domaine, au gym, à la terrasse et au feu de camp</li>
+            <li>Wi-Fi haut débit et douches chaudes</li>
+            <li>Réservation au moins 24 h avant ton arrivée : on fait les courses la veille</li>
+            <li>Solde à l'arrivée : espèces (soles ou dollars), Yape ou virement. Pas de carte bancaire</li>
+            <li><span>Le détail du pack et des prix est dans la section <a href="#tarifs">Tarifs</a>.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Horaires</h3>
+          <div class="horaires">
+            <div><b>14 h</b><span>Check-in</span></div>
+            <div><b>10 h</b><span>Check-out de la chambre</span></div>
+            <div><b>14 h</b><span>Départ du parc</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acces">
+        <div class="acces-head">
+          <h3>Venir jusqu'ici</h3>
+          <p>Liberta Parc · Huayanay Alto, Quillabamba (Cusco)</p>
+        </div>
+        <div class="trajets">
+          <div class="trajet">
+            <span class="depuis">Depuis Cusco</span>
+            <ol class="itin">
+              <li><b>Cusco</b></li>
+              <li class="leg"><span>5 h de bus</span></li>
+              <li><b>Quillabamba</b></li>
+              <li class="leg"><span>40 min</span></li>
+              <li class="here"><b>Liberta Parc</b><small>Huayanay Alto</small></li>
+            </ol>
+          </div>
+          <div class="trajet">
+            <span class="depuis">Depuis le Machu Picchu</span>
+            <ol class="itin">
+              <li><b>Aguas Calientes</b></li>
+              <li class="leg"><span>3 h</span></li>
+              <li class="here"><b>Liberta Parc</b><small>Huayanay Alto</small></li>
+            </ol>
+          </div>
+        </div>
+        <p class="acces-note">On t'aide à organiser le trajet : écris-nous sur WhatsApp avec ta date d'arrivée.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserver" class="nuit gutter">
+    <div class="wrap book">
+      <div>
+        <p class="hour">Sous les étoiles</p>
+        <h2>Dis-nous quand tu arrives.</h2>
+        <p class="lead">Seul, en couple, entre amis ou en famille. On te répond en français, en espagnol ou en anglais, et on cale ensemble les dates, le nombre de jours et le prix.</p>
+        <a class="btn wa" href="https://wa.me/51997061123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>WhatsApp · +51 997 061 123</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/florent_libertaparc" target="_blank" rel="noopener">Instagram <small>@florent_libertaparc</small></a>
+          <a href="https://www.youtube.com/@libertaparc579" target="_blank" rel="noopener">YouTube <small>@libertaparc579</small></a>
+          <a href="https://www.tiktok.com/@libertaparc" target="_blank" rel="noopener">TikTok <small>@libertaparc</small></a>
+          <a href="https://www.facebook.com/profile.php?id=61567342199992" target="_blank" rel="noopener">Facebook <small>Liberta Parc</small></a>
+        </div>
+      </div>
+      <form class="form" id="form-resa">
+        <h3 style="margin:0 0 4px">Préparer ton message</h3>
+        <p style="margin:0 0 6px;font-size:.92rem;opacity:.75">Remplis, et on t'ouvre WhatsApp avec le message déjà écrit.</p>
+        <div class="row">
+          <label>Prénom<input id="f-nom" name="nom" required placeholder="Ton prénom"></label>
+          <label>Nombre de personnes<input id="f-pers" name="personnes" type="number" min="1" max="10" required placeholder="1 à 10"></label>
+        </div>
+        <div class="row">
+          <label>Arrivée<input id="f-date" name="date" type="date" required></label>
+          <label>Jours<input id="f-nuits" name="nuits" type="number" min="2" max="90" required placeholder="2 et plus"></label>
+        </div>
+        <label>Une question, une envie ?<textarea id="f-msg" name="message" rows="3" placeholder="Café, trek, cuisine, repos total…"></textarea></label>
+        <a class="btn fire" id="wa-link" href="https://wa.me/51997061123" target="_blank" rel="noopener" style="justify-self:start">Ouvrir WhatsApp avec ce message</a>
+        <p id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter">
+  <div class="wrap">
+    <span>Liberta Parc · Jungle Coffee Camp · Huayanay Alto, Quillabamba, Cusco, Pérou</span>
+    <span><a href="legal.html#mentions">Mentions légales</a> · <a href="legal.html#annulation">Conditions d'annulation</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var f = document.getElementById('form-resa');
+  var link = document.getElementById('wa-link');
+  var msg = document.getElementById('form-msg');
+  function build() {
+    var nom = document.getElementById('f-nom').value.trim();
+    var pers = document.getElementById('f-pers').value;
+    var date = document.getElementById('f-date').value;
+    var nuits = document.getElementById('f-nuits').value;
+    var extra = document.getElementById('f-msg').value.trim();
+    var t = 'Hola Liberta Parc ! Je suis ' + (nom || '…') + '. On serait ' + (pers || '…') + ' personne(s), arrivée le ' + (date || '…') + ' pour ' + (nuits || '…') + ' jour(s).';
+    if (extra) t += ' ' + extra;
+    link.href = 'https://wa.me/51997061123?text=' + encodeURIComponent(t);
+    msg.textContent = nom ? 'Message prêt : ' + t : '';
+  }
+  f.addEventListener('input', build);
+  f.addEventListener('submit', function (e) { e.preventDefault(); build(); });
+  build();
+})();
+(function () {
+  var T = { '2-4': [260,230,210,200,190,180], '5-9': [230,210,195,185,175,165], '10+': [210,190,180,170,165,160] };
+  var RATE = 3.77; // S/ par euro, indicatif (même base que la grille)
+  function $(id) { return document.getElementById(id); }
+  function n(id, min) { var v = parseInt($(id).value, 10); return isNaN(v) ? min : Math.max(min, v); }
+  function fmt(x) { return Math.round(x).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' '); }
+  function calc() {
+    var ad = n('c-ad', 1), j = n('c-j', 2), en = n('c-en', 0), bb = n('c-bb', 0);
+    var tier = j >= 10 ? '10+' : (j >= 5 ? '5-9' : '2-4');
+    var group = Math.min(6, ad + en);
+    var pp = T[tier][group - 1];
+    var total = (ad * pp + en * pp * 0.5) * j;
+    var volOk = j >= 10;
+    $('c-vol').disabled = !volOk;
+    $('c-vol-wrap').classList.toggle('off', !volOk);
+    if (!volOk) $('c-vol').checked = false;
+    var vol = $('c-vol').checked;
+    if (vol) total *= 0.7;
+    $('c-total').innerHTML = fmt(total) + ' S/<small>≈ ' + fmt(total / RATE) + ' €</small>';
+    var who = ad + (ad > 1 ? ' adultes' : ' adulte') + (en ? ' + ' + en + ' enfant' + (en > 1 ? 's' : '') + ' (−50 %)' : '') + (bb ? ' + ' + bb + ' petit' + (bb > 1 ? 's' : '') + ' (gratuit)' : '');
+    $('c-detail').textContent = who + ' · ' + j + ' jours · ' + pp + ' S/ par personne et par jour' + (vol ? ' · volontariat −30 %' : '');
+    $('c-acompte').textContent = 'Acompte de 30 % pour bloquer les dates : ' + fmt(total * 0.3) + ' S/';
+    var rows = document.querySelectorAll('#prix tbody tr');
+    rows.forEach(function (r) { r.classList.toggle('hl', +r.dataset.p === group); });
+    document.querySelectorAll('#prix td').forEach(function (td) { td.classList.toggle('hl-cell', td.dataset.t === (vol ? 'vol' : tier) && +td.dataset.p === group); });
+    var msg = 'Hola Liberta Parc ! On serait ' + who + ', pour ' + j + ' jours' + (vol ? ' avec l\'option volontariat' : '') + '. Estimation du site : ' + fmt(total) + ' S/. Quelles dates sont libres ?';
+    $('c-wa').href = 'https://wa.me/51997061123?text=' + encodeURIComponent(msg);
+  }
+  $('calc').addEventListener('input', calc);
+  $('calc').addEventListener('submit', function (e) { e.preventDefault(); });
+  calc();
+})();
+</script>
+
+<script>
+document.querySelectorAll('.avis-more').forEach(function(b){b.addEventListener('click',function(){var t=b.previousElementSibling,o=t.classList.toggle('clamp');b.textContent=o?'Lire la suite':'Réduire';b.setAttribute('aria-expanded',String(!o));});});
+</script>
+
+</body>
+</html>
