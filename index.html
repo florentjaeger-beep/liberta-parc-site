@@ -97,7 +97,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .main { font-family: var(--main); font-weight: 400; }
 .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .wrap { max-width: 1180px; margin: 0 auto; position: relative; }
-section, .page { padding-block: clamp(64px, 9vw, 128px); position: relative; }
+section, .page { padding-block: clamp(44px, 6vw, 80px); position: relative; }
 /* marge rouge du cahier + moment de la journée écrit dedans */
 @media (min-width: 1400px) {
   .marge { position: relative; }
@@ -346,6 +346,11 @@ svg { flex: none; }
 .duo { display: grid; gap: 24px; margin-top: 30px; }
 @media (min-width: 600px) { .duo { grid-template-columns: 1fr 1fr; } }
 .duo p { margin: 0; }
+.envies { display: grid; gap: 22px 40px; margin-top: 36px; padding-top: 22px; border-top: 2px dashed var(--encre); }
+@media (min-width: 700px) { .envies { grid-template-columns: 1fr 1fr; } }
+.envies > div { min-width: 0; }
+.envies p { margin: 0; }
+.envie-q { font-family: var(--main); font-size: 1.45rem; color: var(--cerise); line-height: 1.25; margin-bottom: 6px !important; }
 </style>
 <section id="jour" class="jour gutter marge">
   <div class="wrap">
@@ -355,10 +360,6 @@ svg { flex: none; }
       <p class="lead">Caféiers, bananiers, citronniers, fruits tropicaux, montagnes autour, nuages dessous. Le reste de la journée, le domaine est à toi : explorer, marcher, cueillir un fruit, ne rien faire.</p>
       <p class="habitants">Ici vivent <b>Mani, le chien de la maison</b>, des chats, des poules et des canards. On croise aussi des colibris, des toucans, et les voisins de la forêt.</p>
       <div class="repas"><b>3</b><span>repas par jour, cuisinés ici</span></div>
-      <div class="duo">
-        <div><h3>Balades et petits treks</h3><p>Dans la jungle, aux portes de l'Amazonie. Point de vue au coucher du soleil.</p></div>
-        <div><h3>Chez les voisins</h3><p>Récolter quelques fruits, aider au jardin, ou juste discuter autour d'un café.</p></div>
-      </div>
     </div>
     <div class="collage">
       <figure class="scotch tilt-l"><img src="img/Gymartisanal.jpg" alt="La vallée et les montagnes vues depuis la forêt du domaine" loading="lazy" style="object-position:50% 40%"><figcaption>Montagnes autour, nuages dessous</figcaption></figure>
@@ -438,11 +439,15 @@ svg { flex: none; }
   <div class="wrap">
     <span class="moment">l'après-midi</span>
     <h2>Bouger, apprendre, ou ne rien faire.</h2>
-    <p class="lead">Les journées ne sont pas figées. Le rythme s'adapte aux personnes, pas l'inverse.</p>
+    <p class="lead">Les journées ne sont pas figées. Le rythme s'adapte aux personnes, pas l'inverse : rien n'est obligatoire, chacun pioche selon son envie du jour.</p>
     <div class="cols">
       <div><h3>Bouger et respirer</h3><ul><li>Trail et sport en plein air</li><li>Yoga, étirements</li><li>Petit espace gym artisanal</li><li>Volley avec les voisins</li></ul></div>
       <div><h3>Apprendre, selon la période</h3><ul><li>Cuisine péruvienne</li><li>Produits naturels</li><li>Nœuds de corde utiles en jungle</li><li>Initiation à la bioconstruction (terre, bois, bambou)</li><li>Planter un arbre</li><li>Faire un feu : durable, haut, pour cuisiner</li></ul></div>
       <div><h3>Se poser</h3><ul><li>Terrasse, hamac, café</li><li>Wi-Fi haut débit si tu en as besoin</li><li>Douches chaudes</li><li>Jeux de cartes et de société</li></ul></div>
+    </div>
+    <div class="envies">
+      <div><p class="envie-q">Envie de rencontrer les gens d'ici ?</p><p>Direction chez les voisins : récolter quelques fruits, donner un coup de main au jardin, boire un café et discuter.</p></div>
+      <div><p class="envie-q">Envie de marcher ?</p><p>Balades et petits treks dans la jungle, aux portes de l'Amazonie, jusqu'au point de vue du coucher de soleil.</p></div>
     </div>
     <p class="honnete">« Bon… et parfois on fait aussi un peu de sport pour éliminer le dessert après le barbecue. On préfère être honnêtes. »</p>
   </div>
@@ -626,7 +631,7 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
           <thead><tr><th scope="col">Groupe</th><th scope="col">2 à 4 jours</th><th scope="col" class="reco-col">5 jours et +</th></tr></thead>
           <tbody>
             <tr data-p="1"><th scope="row">1 personne<small>la cabane rien que pour toi</small></th><td data-t="2-4" data-p="1"><b>260 S/</b><small>≈ 69 €</small></td><td data-t="5+" data-p="1" class="reco-col"><b>230 S/</b><small>≈ 61 €</small></td></tr>
-            <tr data-p="2"><th scope="row">2 à 4 personnes<small>à 2 : cabane ou chambre pour vous seuls · à 3 ou 4 : cabane partagée</small></th><td data-t="2-4" data-p="2"><b>215 S/</b><small>≈ 57 €</small></td><td data-t="5+" data-p="2" class="reco-col"><b>190 S/</b><small>≈ 50 €</small></td></tr>
+            <tr data-p="2"><th scope="row">2 à 4 personnes<small>à 2 : cabane ou chambre pour vous seuls<br>à 3 ou 4 : cabane partagée</small></th><td data-t="2-4" data-p="2"><b>215 S/</b><small>≈ 57 €</small></td><td data-t="5+" data-p="2" class="reco-col"><b>190 S/</b><small>≈ 50 €</small></td></tr>
             <tr data-p="5"><th scope="row">5 personnes et +<small>le groupe partage la cabane</small></th><td data-t="2-4" data-p="5"><b>185 S/</b><small>≈ 49 €</small></td><td data-t="5+" data-p="5" class="reco-col"><b>170 S/</b><small>≈ 45 €</small></td></tr>
           </tbody>
         </table>
