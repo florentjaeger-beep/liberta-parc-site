@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liberta Parc · Jungle Coffee Camp près de Quillabamba et du Machu Picchu</title>
-<meta name="description" content="Séjour tout compris dans une finca de café à 2000 m, à 40 min de Quillabamba et 3 h du Machu Picchu. Récolte, torréfaction au feu de bois, pétroglyphes. Dès 170 S/ par jour. Réservation sur WhatsApp.">
+<meta name="description" content="Séjour tout compris dans une finca de café à 2000 m, à 40 min de Quillabamba et 3 h du Machu Picchu. Récolte, torréfaction au feu de bois, pétroglyphes. Prix par jour selon la taille du groupe. Réservation sur WhatsApp.">
 <link rel="canonical" href="https://www.libertaparc.com/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -159,7 +159,10 @@ svg { flex: none; }
 
 <!-- HERO -->
 <style>
-.hero { padding-block: clamp(40px, 6vw, 84px) clamp(56px, 7vw, 100px); }
+.hero { padding-block: clamp(40px, 6vw, 84px) clamp(56px, 7vw, 100px); position: relative; background: radial-gradient(ellipse at 85% 0%, rgba(214,180,120,.16), transparent 60%), linear-gradient(rgba(232,214,180,.10), rgba(232,214,180,0) 85%); }
+.hero::after { content: ""; position: absolute; top: clamp(8px, 3vw, 36px); right: clamp(6px, 4vw, 70px); width: clamp(120px, 18vw, 220px); aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%237a4a22' stroke-linecap='round'%3E%3Cpath d='M100 22c44 0 79 34 78 77-1 45-36 80-80 79-43-1-77-36-76-79 1-42 35-77 78-77z' stroke-width='7' opacity='.16'/%3E%3Cpath d='M104 30c38 2 67 32 66 70' stroke-width='3' opacity='.14'/%3E%3Cpath d='M36 128c10 24 34 42 62 43' stroke-width='4' opacity='.12'/%3E%3C/g%3E%3Ccircle cx='176' cy='58' r='4' fill='%237a4a22' opacity='.12'/%3E%3Ccircle cx='186' cy='74' r='2.5' fill='%237a4a22' opacity='.1'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(-14deg); pointer-events: none; z-index: 0; }
+.hero .wrap { position: relative; z-index: 1; }
+@media (min-width: 920px) { .hero::after { right: auto; left: 43%; top: 28px; } }
 .hero .wrap { display: grid; gap: 44px; align-items: center; }
 @media (min-width: 920px) { .hero .wrap { grid-template-columns: 1.08fr .92fr; gap: 56px; } }
 .hero h1 { font-weight: 800; font-size: clamp(2.6rem, 6.6vw, 5.2rem); line-height: .98; letter-spacing: -.02em; margin-bottom: 22px; max-width: 12ch; }
@@ -169,6 +172,8 @@ svg { flex: none; }
 .prix-entoure { position: relative; display: inline-block; font-family: var(--main); font-size: 1.35rem; color: var(--cerise); padding: 6px 18px; margin-left: 6px; line-height: 1.2; }
 .prix-entoure svg { position: absolute; inset: -6px -10px; width: calc(100% + 20px); height: calc(100% + 12px); overflow: visible; }
 .prix-entoure path { fill: none; stroke: var(--cerise); stroke-width: 2; stroke-linecap: round; }
+.prix-entoure { white-space: nowrap; }
+@media (max-width: 520px) { .prix-entoure { font-size: 1.12rem; margin-left: 0; } }
 .faits { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; font-family: var(--display); font-weight: 600; font-size: .98rem; list-style: none; padding: 0; }
 .faits li { display: flex; align-items: center; gap: 8px; }
 .faits li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cerise); box-shadow: inset -2px -2px 0 rgba(0,0,0,.18); }
@@ -191,10 +196,10 @@ svg { flex: none; }
       <p class="lead">Jungle Coffee Camp, à Quillabamba, aux portes de l'Amazonie péruvienne. Une plantation de café naturel à 2000 m, des bananiers, des citronniers, une grande maison, une cabane, et une petite équipe qui vit ici. Tu viens pour le café, tu restes pour le reste.</p>
       <div class="hero-actions">
         <a class="btn wa" href="https://wa.me/51997061123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>Écrire sur WhatsApp</a>
-        <a class="prix-entoure" href="#tarifs" style="text-decoration:none">dès 170 S/ par jour, tout compris<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 C 120 -2, 270 2, 292 22 C 306 40, 230 56, 140 56 C 50 56, 4 48, 6 30 C 8 14, 60 6, 120 5"/></svg></a>
+        <a class="prix-entoure" href="#tarifs" style="text-decoration:none">séjours tout compris → voir les formules<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 C 120 -2, 270 2, 292 22 C 306 40, 230 56, 140 56 C 50 56, 4 48, 6 30 C 8 14, 60 6, 120 5"/></svg></a>
       </div>
       <ul class="faits">
-        <li>2000 m d'altitude</li><li>10 personnes max</li><li>Dès 2 jours</li><li>Chambre privée, 3 repas</li>
+        <li>2000 m d'altitude</li><li>10 personnes max</li><li>Dès 2 jours</li><li>Cabane ou chambre, 3 repas</li>
       </ul>
     </div>
     <figure class="scotch tilt-r video-polaroid" style="position:relative">
@@ -376,7 +381,7 @@ svg { flex: none; }
     <h2>Construit à la main, pièce par pièce.</h2>
     <p class="lead">Une grande maison de 160 m² avec terrasse, cuisine et feu de camp. Une cabane avec salle de bain privée et terrasse. Un atelier, un gym artisanal, et d'autres cabanes en cours.</p>
     <div class="galerie">
-      <figure class="scotch"><img src="img/ChambreLibertaParc.jpg" alt="Chambre privée avec lit double et fenêtre sur la jungle" loading="lazy"><figcaption>Chambre privée</figcaption></figure>
+      <figure class="scotch"><img src="img/ChambreLibertaParc.jpg" alt="La chambre double, avec fenêtre sur la jungle" loading="lazy"><figcaption>La chambre double</figcaption></figure>
       <figure class="scotch"><img src="img/Cabane2TerasseLibertaParc.jpg" alt="La terrasse de la cabane au milieu des bananiers" loading="lazy"><figcaption>La terrasse de la cabane</figcaption></figure>
       <figure class="scotch"><img src="img/Interieurcabane1Libertaparc.jpg" alt="Intérieur en terre et bois de la cabane" loading="lazy"><figcaption>Intérieur de la cabane</figcaption></figure>
       <figure class="scotch"><img src="img/SalleeaulibertaParc.jpg" alt="Salle d'eau privée en bois et en terre" loading="lazy"><figcaption>Salle d'eau privée</figcaption></figure>
@@ -538,7 +543,8 @@ svg { flex: none; }
 .formule .saison { font-size: .92rem; color: var(--encre-2); font-style: italic; }
 .formule .des { margin-top: 10px; }
 .formule .des b { display: block; font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--cerise); }
-.reco-note { position: absolute; right: 0; top: -40px; font-family: var(--main); font-size: 1.35rem; color: var(--cerise); transform: rotate(4deg); display: flex; align-items: center; gap: 6px; }
+.reco-note { justify-self: start; font-family: var(--main); font-size: 1.35rem; color: var(--cerise); transform: rotate(-2deg); display: flex; align-items: center; gap: 6px; margin: 2px 0 4px; }
+.reco-note svg { transform: scaleX(-1) rotate(20deg); }
 .reco-note svg { width: 44px; height: 30px; overflow: visible; }
 .reco-note path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .prix-zone { display: grid; gap: 30px; margin-top: 60px; }
@@ -566,6 +572,15 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
 .total .big { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 6vw, 3rem); line-height: 1; color: var(--cerise); }
 .total .big small { font-size: 1rem; color: var(--encre); margin-left: 8px; font-weight: 600; }
 .total p { margin: 6px 0 0; font-size: .95rem; }
+.prix th[scope=row] small { display: block; font-family: var(--text); font-size: .8rem; font-weight: 400; color: var(--encre-2); line-height: 1.3; margin-top: 2px; max-width: 26ch; }
+.dodo { margin-top: 40px; padding: 22px 24px; border: 2px dashed var(--encre); background: rgba(252,252,248,.92); max-width: 900px; }
+.dodo h3 { font-family: var(--main); font-weight: 400; font-size: 1.6rem; color: var(--feuille); margin: 0 0 12px; }
+.dodo h4 { font-family: var(--display); font-size: 1.05rem; margin: 0 0 4px; }
+.dodo p { margin: 0 0 14px; font-size: 1rem; }
+.dodo-grid { display: grid; gap: 8px 32px; }
+.dodo-grid > div { min-width: 0; }
+@media (min-width: 760px) { .dodo-grid { grid-template-columns: 1.4fr 1fr; } }
+.dodo-regle { font-family: var(--display); font-weight: 600; color: var(--cerise); margin: 6px 0 0 !important; }
 .notes { display: grid; gap: 6px; margin-top: 30px; font-size: .96rem; color: var(--encre-2); max-width: 80ch; padding: 0; list-style: none; }
 .notes li::before { content: "– "; color: var(--cerise); }
 </style>
@@ -579,7 +594,7 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
       <div class="pack">
         <h3>Ce qui est compris</h3>
         <ul>
-          <li>Une chambre privée en pleine nature</li>
+          <li>Le logement : cabane ou chambre double (voir « Où tu dors »)</li>
           <li>3 repas maison par jour</li>
           <li>Des fruits tropicaux</li>
           <li>Du café artisanal de la finca</li>
@@ -593,7 +608,7 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
         <span class="duree">2 à 4 jours</span>
         <h3>Escapade Jungle</h3>
         <p>Pour découvrir le camp et profiter de quelques jours dans la nature.</p>
-        <p class="des">Dès <b>185 S/</b> par personne et par jour (≈ 49 €)</p>
+        <p class="des">Dès <b>185 S/</b> par personne et par jour (≈ 49 €), tarif groupe de 5 et +</p>
       </article>
       <article class="formule">
         <span class="reco-note"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M40 4 C 26 4, 12 12, 6 26 M4 16 L6 26 L16 22"/></svg>notre formule recommandée</span>
@@ -601,7 +616,7 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
         <h3>De la cerise à la tasse</h3>
         <p>Reste au moins 5 jours pour profiter pleinement du camp. Pendant la saison de récolte, tu cueilles et tu prépares les cerises de café, et à la fin du séjour, tu dégustes le café que tu as récolté toi-même.</p>
         <p class="saison">Ces activités sont possibles uniquement pendant la saison du café.</p>
-        <p class="des">Dès <b>170 S/</b> par personne et par jour (≈ 45 €)</p>
+        <p class="des">Dès <b>170 S/</b> par personne et par jour (≈ 45 €), tarif groupe de 5 et +</p>
       </article>
     </div>
     <div class="prix-zone">
@@ -610,9 +625,9 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
           <caption>Prix par personne et par jour</caption>
           <thead><tr><th scope="col">Groupe</th><th scope="col">2 à 4 jours</th><th scope="col" class="reco-col">5 jours et +</th></tr></thead>
           <tbody>
-            <tr data-p="1"><th scope="row">1 personne</th><td data-t="2-4" data-p="1"><b>260 S/</b><small>≈ 69 €</small></td><td data-t="5+" data-p="1" class="reco-col"><b>230 S/</b><small>≈ 61 €</small></td></tr>
-            <tr data-p="2"><th scope="row">2 à 4 personnes</th><td data-t="2-4" data-p="2"><b>215 S/</b><small>≈ 57 €</small></td><td data-t="5+" data-p="2" class="reco-col"><b>190 S/</b><small>≈ 50 €</small></td></tr>
-            <tr data-p="5"><th scope="row">5 personnes et +</th><td data-t="2-4" data-p="5"><b>185 S/</b><small>≈ 49 €</small></td><td data-t="5+" data-p="5" class="reco-col"><b>170 S/</b><small>≈ 45 €</small></td></tr>
+            <tr data-p="1"><th scope="row">1 personne<small>la cabane rien que pour toi</small></th><td data-t="2-4" data-p="1"><b>260 S/</b><small>≈ 69 €</small></td><td data-t="5+" data-p="1" class="reco-col"><b>230 S/</b><small>≈ 61 €</small></td></tr>
+            <tr data-p="2"><th scope="row">2 à 4 personnes<small>à 2 : cabane ou chambre pour vous seuls · à 3 ou 4 : cabane partagée</small></th><td data-t="2-4" data-p="2"><b>215 S/</b><small>≈ 57 €</small></td><td data-t="5+" data-p="2" class="reco-col"><b>190 S/</b><small>≈ 50 €</small></td></tr>
+            <tr data-p="5"><th scope="row">5 personnes et +<small>le groupe partage la cabane</small></th><td data-t="2-4" data-p="5"><b>185 S/</b><small>≈ 49 €</small></td><td data-t="5+" data-p="5" class="reco-col"><b>170 S/</b><small>≈ 45 €</small></td></tr>
           </tbody>
         </table>
       </div>
@@ -634,6 +649,22 @@ input, textarea { font: 16px var(--text); padding: 11px 12px; min-height: 46px; 
         <a class="btn wa" id="c-wa" href="https://wa.me/51997061123" target="_blank" rel="noopener" style="justify-self:start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>Réserver ces dates sur WhatsApp</a>
       </form>
     </div>
+    <aside class="dodo" id="ou-tu-dors">
+      <h3>Où tu dors</h3>
+      <div class="dodo-grid">
+        <div>
+          <h4>La cabane, jusqu'à 6 personnes</h4>
+          <p>Une maison de 2 pièces. Dans la première, un lit superposé et un grand lit. Dans la seconde, un grand lit, séparé par un auvent et des toiles de jute : on y accède en passant par la première. Salle de bain à l'extérieur. C'est convivial, avec une intimité limitée.</p>
+        </div>
+        <div>
+          <h4>La chambre double</h4>
+          <p>Dans une autre maison, pour 2 personnes.</p>
+          <h4>La petite cabane</h4>
+          <p>Pour 2 personnes, encore en finition.</p>
+        </div>
+      </div>
+      <p class="dodo-regle">Un groupe = une réservation = un logement partagé. C'est ce qui rend le tarif de groupe moins cher.</p>
+    </aside>
     <ul class="notes">
       <li>Plus le groupe est grand et le séjour long, plus le tarif baisse. Exemple : 3 personnes pendant 6 jours, 190 S/ × 3 × 6 = 3 420 S/ pour tout le groupe.</li>
       <li>Enfants de moins de 5 ans : gratuit. De 5 à 11 ans : −50 %.</li>
@@ -889,7 +920,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </style>
 <div class="barre" id="barre" aria-hidden="true">
   <div class="wrap">
-    <p>Dès <b>170 S/</b> par jour<span>, tout compris</span></p>
+    <p>Séjours <b>tout compris</b><span>, dès 2 jours</span></p>
     <a class="btn wa" href="https://wa.me/51997061123" target="_blank" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.2-4.6A9 9 0 1 1 21 12z"/></svg>Réserver</a>
   </div>
 </div>
